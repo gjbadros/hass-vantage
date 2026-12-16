@@ -1,9 +1,9 @@
 {
   "domain": "vantage",
   "name": "Vantage",
-  "version": "0.8",
+  "version": "0.9",
   "documentation": "https://github.com/gjbadros/hass-vantage",
-  "requirements": ["pyvantage==0.0.54", "pympler==0.8"],
+  "requirements": ["pyvantage==0.0.55", "pympler==0.8"],
   "dependencies": [],
   "codeowners": []
 }

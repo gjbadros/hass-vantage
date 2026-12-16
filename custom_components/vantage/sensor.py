@@ -103,8 +103,11 @@ class VantagePollingSensor(VantageSensor):
     """Representation of a Vantage sensor that needs polling."""
 
     async def async_update(self):
-        """Fetch new data."""
-        self._vantage_device.update()
+        """Fetch new data.
+
+        update() sends a GET on the controller socket, which can block (up
+        to pyvantage's socket timeout), so keep it off the event loop."""
+        await self.hass.async_add_executor_job(self._vantage_device.update)
 
     @property
     def state(self):
